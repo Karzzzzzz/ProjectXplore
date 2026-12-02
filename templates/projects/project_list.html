@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Project marketplace · ProjectXplore{% endblock %}
+{% block breadcrumb %}Project marketplace{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">PROJECT REPOSITORY</div><h1>Explore project ideas.</h1><p>Search student proposals, domains and technology stacks.</p></div></div>
+<form class="filter-panel" method="get">
+  <div class="search-input">⌕ <input name="q" value="{{ query }}" placeholder="Search projects, students, technologies…"></div>
+  <select name="domain"><option value="">All domains</option>{% for value,label in domain_choices %}<option value="{{ value }}" {% if domain_filter == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+  <input name="department" value="{{ department_filter }}" placeholder="Department">
+  <input name="technology" value="{{ technology_filter }}" placeholder="Technology">
+  <select name="status"><option value="">All status</option><option value="AVAILABLE" {% if status_filter == 'AVAILABLE' %}selected{% endif %}>Available</option><option value="ASSIGNED" {% if status_filter == 'ASSIGNED' %}selected{% endif %}>Assigned</option></select>
+  <button class="btn-primary" type="submit">Filter</button><a class="clear-link" href="{% url 'project_list' %}">Clear</a>
+</form>
+<div class="results-line"><b>{{ projects|length }} projects found</b><span>Newest submissions first</span></div>
+{% if projects %}<div class="project-grid">{% for project in projects %}{% include 'projects/includes/project_card.html' %}{% endfor %}</div>{% else %}<div class="empty"><div class="empty-symbol">⌕</div><h3>No matching projects found</h3><p>Try changing your search or filters.</p></div>{% endif %}
+{% endblock %}

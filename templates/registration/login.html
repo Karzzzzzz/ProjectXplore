@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Sign in · ProjectXplore{% endblock %}
+{% block content %}
+<div class="login-layout">
+  <section class="login-visual"><a class="brand brand-light" href="#"><span class="brand-icon">⌘</span><span>Project<span class="brand-accent">Xplore</span><small>ENGINEERING PROJECT PORTAL</small></span></a>
+    <div class="visual-copy"><div class="eyebrow light">THE RVCE PROJECT NETWORK</div><h1>Great ideas<br>deserve to be<br><em>discovered.</em></h1><p>A shared space for students to propose engineering projects and faculty to find ideas worth building.</p>
+    <div class="visual-steps"><span><b>01</b> Submit ideas</span><span><b>02</b> Explore projects</span><span><b>03</b> Find your guide</span></div></div>
+    <div class="visual-foot">RV COLLEGE OF ENGINEERING <span>·</span> PROJECTXPLORE</div>
+  </section>
+  <section class="login-panel"><div class="login-card"><div class="eyebrow">WELCOME BACK</div><h2>Sign in to your workspace.</h2><p>Use the account credentials provided by your administrator.</p>
+    <form method="post">{% csrf_token %}
+      {% if form.errors %}<div class="alert alert-danger py-2 small">Username or password is incorrect. Please try again.</div>{% endif %}
+      <label>Username<input type="text" name="username" autofocus required placeholder="Enter your username"></label>
+      <label>Password<input type="password" name="password" required placeholder="Enter your password"></label>
+      <input type="hidden" name="next" value="{{ next }}">
+      <button class="btn-primary w-100 mt-2" type="submit">Sign in <span>→</span></button>
+    </form><div class="login-note">◇ Only administrator-created student and faculty accounts can access the portal.</div>
+  </div></section>
+</div>
+{% endblock %}

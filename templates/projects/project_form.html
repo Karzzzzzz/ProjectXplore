@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Submit a project · ProjectXplore{% endblock %}
+{% block breadcrumb %}Submit a project{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'student_dashboard' %}">← Back to overview</a>
+<div class="page-heading"><div><div class="eyebrow">SHARE YOUR IDEA</div><h1>Submit a project</h1><p>Give faculty the context they need to discover your idea.</p></div></div>
+<form method="post" enctype="multipart/form-data" class="submission-form">{% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+  <section class="form-section"><div class="form-title"><span>01</span><div><h3>Project information</h3><p>Start with the essentials of your idea.</p></div></div>
+    <div class="form-grid">
+      {% for field in form %}{% if field.name != 'technology_names' and field.name != 'team_names' and field.name != 'attachments' %}
+      <div class="field {% if field.name == 'title' or field.name == 'description' or field.name == 'objectives' %}full{% endif %}"><label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <em>*</em>{% endif %}</label>{{ field }}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+      {% endif %}{% endfor %}
+    </div>
+  </section>
+  <section class="form-section"><div class="form-title"><span>02</span><div><h3>Team details</h3><p>Add teammates. Your own student account is automatically included when it has a USN.</p></div></div>
+    <div class="field"><label for="{{ form.team_names.id_for_label }}">Team members</label>{{ form.team_names }}<small class="help">{{ form.team_names.help_text }}</small></div>
+  </section>
+  <section class="form-section"><div class="form-title"><span>03</span><div><h3>Technology stack</h3><p>List the tools and technologies used in your project.</p></div></div>
+    <div class="field"><label for="{{ form.technology_names.id_for_label }}">Technologies</label>{{ form.technology_names }}<small class="help">{{ form.technology_names.help_text }}</small></div>
+  </section>
+  <section class="form-section"><div class="form-title"><span>04</span><div><h3>Supporting files</h3><p>Upload reports, research papers, diagrams or images.</p></div></div>
+    <div class="upload-box"><div class="upload-symbol">⇧</div><b>Choose supporting files</b>{{ form.attachments }}<small>{{ form.attachments.help_text }}</small></div>
+  </section>
+  <div class="submit-bar"><span>◇ Your proposal is visible to authorized faculty members.</span><div><a class="btn-secondary" href="{% url 'student_dashboard' %}">Cancel</a><button class="btn-primary" type="submit">Submit project →</button></div></div>
+</form>
+{% endblock %}

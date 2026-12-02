@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Student dashboard · ProjectXplore{% endblock %}
+{% block breadcrumb %}Student overview{% endblock %}
+{% block content %}
+<div class="welcome-row"><div><div class="eyebrow">STUDENT WORKSPACE</div><h1>Welcome back, {{ user.full_name|default:user.username|cut:" " }}<span class="spark">✳</span></h1><p>Your next idea could be the next project someone wants to build.</p></div><a class="btn-primary" href="{% url 'project_create' %}">＋ Submit a project</a></div>
+<div class="hero"><div class="hero-copy"><div class="hero-tag">✧ YOUR NEXT BIG IDEA</div><h2>Turn your next idea<br>into <em>something real.</em></h2><p>Share your proposal, showcase your technology stack and help faculty discover your work.</p><a class="hero-button" href="{% url 'project_create' %}">Submit a project <span>→</span></a></div><div class="hero-graphic"><div class="orb orb1"></div><div class="orb orb2"></div><div class="core">⌘</div><span class="float f1">⌘</span><span class="float f2">✧</span><span class="float f3">▤</span></div><small class="hero-code">PX / 2026</small></div>
+<div class="stats">
+  <div class="stat"><div class="stat-icon blue">▤</div><span>My submissions</span><strong>{{ total }}</strong><small>Projects you have shared</small></div>
+  <div class="stat"><div class="stat-icon amber">◷</div><span>Available</span><strong>{{ available }}</strong><small>Open for faculty selection</small></div>
+  <div class="stat"><div class="stat-icon green">✓</div><span>Faculty selected</span><strong>{{ assigned }}</strong><small>Your ideas moving forward</small></div>
+</div>
+<div class="section-head" id="my-projects"><div><h3>Your recent projects</h3><p>Track the status of your submissions.</p></div><a href="{% url 'project_list' %}">Explore projects →</a></div>
+{% if recent_projects %}<div class="project-grid">{% for project in recent_projects %}{% include 'projects/includes/project_card.html' %}{% endfor %}</div>{% else %}<div class="empty"><div class="empty-symbol">▤</div><h3>Your project space is waiting.</h3><p>Submit your first idea and make it visible to faculty.</p><a class="btn-primary" href="{% url 'project_create' %}">＋ Submit your first project</a></div>{% endif %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Faculty dashboard · ProjectXplore{% endblock %}
+{% block breadcrumb %}Faculty overview{% endblock %}
+{% block content %}
+<div class="welcome-row"><div><div class="eyebrow">FACULTY WORKSPACE</div><h1>Good to see you, {{ user.full_name|default:user.username }}<span class="spark">✳</span></h1><p>Explore student proposals and choose the ideas you want to guide.</p></div><a class="btn-primary" href="{% url 'project_list' %}">Browse projects →</a></div>
+<div class="hero faculty-hero"><div class="hero-copy"><div class="hero-tag">✧ PROJECT DISCOVERY</div><h2>Discover ideas.<br><em>Choose what inspires you.</em></h2><p>Review proposals, explore technology choices and select projects for mentorship.</p><a class="hero-button" href="{% url 'project_list' %}">Explore submissions <span>→</span></a></div><div class="hero-graphic"><div class="orb orb1"></div><div class="orb orb2"></div><div class="core">⌘</div><span class="float f1">⌘</span><span class="float f2">✧</span><span class="float f3">▤</span></div><small class="hero-code">PX / FACULTY</small></div>
+<div class="stats">
+  <div class="stat"><div class="stat-icon blue">▤</div><span>Total submissions</span><strong>{{ total }}</strong><small>All student proposals</small></div>
+  <div class="stat"><div class="stat-icon amber">◷</div><span>Available projects</span><strong>{{ available }}</strong><small>Ready for selection</small></div>
+  <div class="stat"><div class="stat-icon green">✓</div><span>My selections</span><strong>{{ my_selections }}</strong><small>Projects selected by you</small></div>
+</div>
+<div class="section-head"><div><h3>Recently submitted projects</h3><p>The latest ideas shared by students.</p></div><a href="{% url 'project_list' %}">View all →</a></div>
+{% if recent_projects %}<div class="project-grid">{% for project in recent_projects %}{% include 'projects/includes/project_card.html' %}{% endfor %}</div>{% else %}<div class="empty"><div class="empty-symbol">▤</div><h3>No submissions yet</h3><p>Student proposals will appear here.</p></div>{% endif %}
+{% endblock %}

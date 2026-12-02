@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}My selections · ProjectXplore{% endblock %}
+{% block breadcrumb %}My selections{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">FACULTY WORKSPACE</div><h1>My selected projects.</h1><p>Projects you have selected from student submissions.</p></div></div>
+{% if projects %}<div class="project-grid">{% for project in projects %}{% include 'projects/includes/project_card.html' %}{% endfor %}</div>{% else %}<div class="empty"><div class="empty-symbol">✓</div><h3>No projects selected yet</h3><p>Browse the project marketplace to find an idea you want to take forward.</p><a class="btn-primary" href="{% url 'project_list' %}">Explore projects →</a></div>{% endif %}
+{% endblock %}

@@ -1,0 +1,6 @@
+<article class="project-card">
+  <div class="card-top"><span class="status {% if project.status == 'ASSIGNED' %}assigned{% endif %}"><i></i>{{ project.get_status_display }}</span><small>PX-{{ project.pk|stringformat:"04d" }}</small></div>
+  <div class="domain">{{ project.get_domain_display }}</div><h3>{{ project.title }}</h3><p class="description">{{ project.description|truncatechars:130 }}</p>
+  <div class="tags">{% for tech in project.technologies.all|slice:":3" %}<span>{{ tech.name }}</span>{% endfor %}</div>
+  <div class="card-foot"><div class="person"><span class="mini-avatar">{{ project.submitted_by.full_name|default:project.submitted_by.username|first|upper }}</span><span><b>{{ project.submitted_by.full_name|default:project.submitted_by.username }}</b><small>{{ project.department }}</small></span></div><a class="arrow-link" href="{% url 'project_detail' project.pk %}">↗</a></div>
+</article>
